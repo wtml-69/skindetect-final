@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pth
+*.zip
+1_資料集/train/
+1_資料集/validation/
+1_資料集/test/
+3_程式/訓練結果/
