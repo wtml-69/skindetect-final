@@ -5,8 +5,6 @@
 
 > 本專題僅供學術研究與展示，分數不代表患病機率，不能取代醫師診斷。
 
-> 目前進度：程式與標籤已上傳，權重與資料集的 Google Drive 下載連結準備中，步驟 6、7 暫時無法執行。
-
 ![集成模型的推論流程](4_報告/圖片/推論流程.png)
 
 ## 可以辨識的七類
@@ -90,7 +88,7 @@ python -c "import torch; x = torch.rand(999, 999, device='cuda'); print((x @ x).
 **步驟 6｜下載權重（298 MB）並試跑**
 
 ```bat
-python -m gdown "【準備中：2_模型權重 的 Google Drive 連結】" -O 2_模型權重 --continue
+python -m gdown "https://drive.google.com/drive/folders/1901d7QcpiH4L4xYbsFH_nzb7sbyDvjaO" -O 2_模型權重 --continue
 cd 3_程式
 python 6_集成模型.py predict C:\圖片\test.jpg
 cd ..
@@ -108,7 +106,7 @@ MEL    0.54%
 **步驟 7｜下載資料集（9.1 GB）並解壓縮**
 
 ```bat
-python -m gdown "【準備中：1_資料集 的 Google Drive 連結】" -O 1_資料集 --continue
+python -m gdown "https://drive.google.com/drive/folders/1ETFYVcYJX7B0OGxD_Bw91oISWPyQsdY6" -O 1_資料集 --continue
 cd 1_資料集
 for %f in (*.zip) do tar -xf %f
 cd ..
