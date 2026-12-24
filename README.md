@@ -34,7 +34,7 @@
 
 | | 只做預測 | 重新訓練 |
 |---|---|---|
-| 顯示卡 | 不需要，CPU 也可以 | NVIDIA，建議 8 GB 以上（訓練最多約用 5.4 GB） |
+| 顯示卡 | 不需要，CPU 也可以 | NVIDIA，建議 8 GB 以上（訓練最多約用 6.1 GB） |
 | 硬碟空間 | 約 10 GB | 約 30 GB |
 
 **步驟 1｜安裝 Python 3.12**
@@ -57,7 +57,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\activate
 ```
 
-成功後，命令列最前面會出現 `(.venv)`。之後每次重新開啟 CMD，都要先進入本資料夾再執行第二行。
+成功後，命令列最前面會出現 `(.venv)`。找不到 `py` 指令時，第一行改用 `python -m venv .venv`，並先用 `python --version` 確認是 3.12。之後每次重新開啟 CMD，都要先進入本資料夾再執行第二行。
 
 **步驟 4｜安裝 PyTorch（一定要在步驟 5 之前）**
 
@@ -131,7 +131,7 @@ python 1_EfficientNet-B3_300.py eval --weights 訓練結果\1_EfficientNet-B3_30
 python 6_集成模型.py eval
 ```
 
-第一行評估自己訓練的權重，第二行評估步驟 6 下載的五個權重。`eval` 預設使用測試集，加上 `--split validation` 可改用驗證集。
+第一行評估自己訓練的權重，第二行評估步驟 6 下載的五個權重。集成評估在 RTX 5070 上約需 8.5 分鐘，每個模型執行期間不會顯示進度。`eval` 預設使用測試集，加上 `--split validation` 可改用驗證集。
 要讓集成模型使用自己訓練的權重，把五個 `best.pth` 改成對應的程式名稱（例如 `1_EfficientNet-B3_300.pth`），再放進 `2_模型權重`。
 
 ## 套件
@@ -151,6 +151,7 @@ python 6_集成模型.py eval
 - **`Found no NVIDIA driver`、`No CUDA GPUs are available` 或驅動程式 `too old`**：到 [NVIDIA 官網](https://www.nvidia.com/Download/index.aspx) 更新驅動程式，重新開機後執行 `nvidia-smi` 確認看得到顯示卡。
 - **`CUDA out of memory`**：關閉其他使用顯示卡的程式後再試。
 - **「找不到：…」**：程式會列出缺少的檔案，請確認權重或影像放在對應的資料夾。
+- **第一次訓練 ConvNeXt V2-Tiny 時出現 Hugging Face 警告**：可以忽略，不影響訓練。
 - **Google Drive 顯示太多人下載**：通常 24 小時內會恢復。
 
 ## 模型與成績
